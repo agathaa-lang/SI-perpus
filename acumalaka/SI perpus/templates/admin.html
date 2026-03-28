@@ -1,0 +1,27 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="navbar">
+  <h2>Cuma Admin</h2>
+  <a href="/logout">Logout</a>
+</div>
+
+<div class="admin-form">
+  <h3>Tambah Buku</h3>
+  <form method="post" action="/tambah">
+    <input name="id" placeholder="ID">
+    <input name="title" placeholder="Judul">
+    <input name="publisher" placeholder="Pengarang">
+    <input name="category" placeholder="Kategori">
+    <input name="image" placeholder="buku.jpg">
+    <button>Tambah</button>
+  </form>
+</div>
+
+<div class="admin-list">
+{% for b in books %}
+<div class="admin-item">
+  <span>{{b[1]}}</span>
+  <a href="/hapus/{{b[0]}}">Hapus</a>
+</div>
+{% endfor %}
+</div>

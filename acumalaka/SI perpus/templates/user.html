@@ -1,0 +1,42 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="navbar">
+  <h2>Katanya perpustaaan</h2>
+  <a href="/logout">Logout</a>
+</div>
+
+<!-- SEARCH -->
+<div class="search-container">
+  <form method="get" class="search-form">
+
+    <input type="text" name="search" placeholder="Cari buku...">
+
+    <select name="kategori">
+      <option value="">Semua</option>
+      <option>Gizi</option>
+      <option>Bahasa</option>
+      <option>Antropologi</option>
+      <option>Matematika</option>
+    </select>
+
+    <button>Cari</button>
+
+  </form>
+</div>
+
+<!-- BUKU -->
+<div class="book-grid">
+{% for b in books %}
+<div class="book-card">
+  <img src="/static/images/{{b[4]}}">
+  <h3>{{b[1]}}</h3>
+  <p>{{b[2]}} | {{b[3]}}</p>
+
+  {% if b[0] in dipinjam_ids %}
+    <a class="btn kembali" href="/kembali/{{b[0]}}">Kembalikan</a>
+  {% else %}
+    <a class="btn pinjam" href="/pinjam/{{b[0]}}">Pinjam</a>
+  {% endif %}
+</div>
+{% endfor %}
+</div>

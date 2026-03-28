@@ -1,0 +1,13 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<form method="post">
+  <h2>Login Judol</h2>
+  <input name="username" placeholder="Username">
+  <input name="password" type="password">
+  <button>Login</button>
+
+  <p class="auth-link">
+  Belum punya akun?
+  <a href="/register">Daftar disini</a>
+</p>
+</form>
