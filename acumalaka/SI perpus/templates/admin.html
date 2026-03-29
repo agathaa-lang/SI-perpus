@@ -8,11 +8,11 @@
 <div class="admin-form">
   <h3>Tambah Buku</h3>
   <form method="post" action="/tambah">
-    <input name="id" placeholder="ID">
-    <input name="title" placeholder="Judul">
-    <input name="publisher" placeholder="Pengarang">
-    <input name="category" placeholder="Kategori">
-    <input name="image" placeholder="buku.jpg">
+    <input name="id" placeholder="ID" required>
+    <input name="title" placeholder="Judul" required>
+    <input name="publisher" placeholder="Pengarang" required>
+    <input name="category" placeholder="Kategori" required>
+    <input name="image" placeholder="buku.jpg" type="file" class="file-input" required>
     <button>Tambah</button>
   </form>
 </div>

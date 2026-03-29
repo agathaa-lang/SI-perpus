@@ -41,6 +41,13 @@ body {
   background: #3b82f6;
 }
 
+.desc {
+    padding: 40px 60px;
+    max-width: 2000px;
+    font-style: italic;
+    font-weight: bolder;
+}
+
 /* ================= LOGIN & REGISTER ================= */
 form {
   background: rgba(255,255,255,0.1);
@@ -113,6 +120,7 @@ form button:hover {
   padding: 12px 18px;
   border-radius: 50px;
   backdrop-filter: blur(12px);
+  width: fit-content;
 }
 
 /* INPUT */
@@ -133,6 +141,8 @@ form button:hover {
   outline: none;
   font-size: 14px;
   min-width: 130px;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
 /* BUTTON */
@@ -234,3 +244,31 @@ form button:hover {
   display: flex;
   justify-content: space-between;
 }
+
+.file-wrapper {
+  background: rgba(255,255,255,0.1);
+  padding: 12px 15px;
+  margin-top: 10px;
+  width: 100%;
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+
+  color: #ddd;
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s;
+}
+
+/* sembunyikan input asli */
+.file-wrapper input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* hover effect biar hidup */
+.file-wrapper:hover {
+  background: rgba(255,255,255,0.2);
+}
+
